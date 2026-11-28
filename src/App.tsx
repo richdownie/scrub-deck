@@ -90,11 +90,13 @@ function Home({ state, decks, go }: { state: State; decks: Deck[]; go: (s: Scree
   const streak = liveStreak(state, new Date());
   const total = decks.reduce((n, d) => n + d.cards.length, 0);
   const known = decks.reduce((n, d) => n + knownCount(d, state), 0);
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   return (
     <main className="page">
       <header className="hero">
         <div>
-          <p className="eyebrow">Scrub Deck</p>
+          <p className="eyebrow">{greeting}</p>
           <h1>{streak > 0 ? "Keep it going." : "Ready to study?"}</h1>
         </div>
         <button className="ghost" onClick={() => go({ name: "about" })} aria-label="About">
